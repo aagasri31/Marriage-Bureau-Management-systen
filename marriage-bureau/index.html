@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Marriage Bureau Administrator Management Dashboard">
+  <title>VivahConnect | Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <div><strong>VivahConnect</strong><span>ADMIN PORTAL</span></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-page="registration"><span>＋</span> Client Registration</button>
+        <button class="nav-item" data-page="clients"><span>♙</span> Client Directory</button>
+        <button class="nav-item" data-page="matchmaking"><span>♡</span> Matchmaking</button>
+        <button class="nav-item" data-page="recommendations"><span>✉</span> Recommendations <i id="recommendationNavCount">0</i></button>
+        <button class="nav-item" data-page="inquiries"><span>☷</span> Inquiry Management</button>
+        <button class="nav-item" data-page="messages"><span>▤</span> Messages</button>
+        <button class="nav-item" data-page="stories"><span>❀</span> Success Stories</button>
+        <button class="nav-item" data-page="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">?</div><strong>Need help?</strong><p>This is a frontend demo. Data is stored in this browser.</p></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="admin-mini"><div class="avatar">AD</div><div><strong>Administrator</strong><span>System manager</span></div><button id="logoutBtn" title="Sign out">↗</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageHeading">Dashboard</strong></div>
+        <div class="top-actions">
+          <div class="today" id="todayLabel"></div>
+          <button class="icon-btn" id="themeToggle" title="Toggle dark mode">◐</button>
+          <div class="top-avatar">AD</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading-row"><div><p class="eyebrow">OVERVIEW</p><h1>Good day, Administrator <span>✦</span></h1><p class="muted">Here is what's happening at your bureau today.</p></div><button class="primary-btn" data-go="registration">＋ Register a client</button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total clients</span><span class="stat-icon blue">♙</span></div><strong id="statClients">0</strong><small>All registered profiles</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Active clients</span><span class="stat-icon green">✓</span></div><strong id="statActive">0</strong><small>Currently seeking a match</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Recommendations sent</span><span class="stat-icon violet">♡</span></div><strong id="statSent">0</strong><small>Shared with clients</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Pending responses</span><span class="stat-icon amber">◷</span></div><strong id="statPending">0</strong><small>Awaiting client response</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><h2>Client overview</h2><p class="muted">Registered profiles by gender</p></div><span class="pill">Live data</span></div><div class="gender-chart"><div class="donut" id="genderDonut"><div><strong id="genderTotal">0</strong><span>Clients</span></div></div><div class="legend"><p><i class="dot male"></i> Male <strong id="maleCount">0</strong></p><p><i class="dot female"></i> Female <strong id="femaleCount">0</strong></p><p><i class="dot other"></i> Other <strong id="otherCount">0</strong></p></div></div></article>
+            <article class="panel"><div class="panel-heading"><div><h2>Inquiry summary</h2><p class="muted">Client responses to recommendations</p></div><button class="text-btn" data-go="inquiries">View all →</button></div><div class="summary-list"><div><span class="summary-bullet pending"></span><span>Pending</span><strong id="inquiryPending">0</strong></div><div><span class="summary-bullet accepted"></span><span>Accepted</span><strong id="inquiryAccepted">0</strong></div><div><span class="summary-bullet rejected"></span><span>Rejected</span><strong id="inquiryRejected">0</strong></div></div></article>
+          </div>
+          <article class="panel table-panel"><div class="panel-heading"><div><h2>Recently registered clients</h2><p class="muted">Latest profiles added to the bureau</p></div><button class="text-btn" data-go="clients">View directory →</button></div><div class="table-scroll"><table><thead><tr><th>CLIENT</th><th>GENDER</th><th>AGE</th><th>LOCATION</th><th>STATUS</th><th></th></tr></thead><tbody id="recentClients"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-registration">
+          <div class="page-heading-row"><div><p class="eyebrow">CLIENT MANAGEMENT</p><h1>Client Registration</h1><p class="muted">Create a matrimonial profile on behalf of a client.</p></div></div>
+          <form id="clientForm" class="panel registration-form">
+            <div class="form-progress"><div class="step active" data-step-indicator="1"><b>1</b><span>Personal</span></div><i></i><div class="step" data-step-indicator="2"><b>2</b><span>Family</span></div><i></i><div class="step" data-step-indicator="3"><b>3</b><span>Education & career</span></div><i></i><div class="step" data-step-indicator="4"><b>4</b><span>Partner preferences</span></div></div>
+            <div class="form-step active" data-step="1"><div class="section-title"><h2>Personal information</h2><p class="muted">Basic details about the bride or groom.</p></div><div class="form-grid">
+              <label class="field full">Full name *<input name="name" required placeholder="Enter full name"></label>
+              <label class="field">Gender *<select name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+              <label class="field">Date of birth *<input name="dob" type="date" required></label>
+              <label class="field">Marital status<select name="maritalStatus"><option>Never married</option><option>Divorced</option><option>Widowed</option></select></label>
+              <label class="field">Religion<input name="religion" placeholder="e.g. Hindu"></label>
+              <label class="field">Caste / community<input name="caste" placeholder="Enter caste or community"></label>
+              <label class="field">Mother tongue<input name="motherTongue" placeholder="e.g. Tamil"></label>
+              <label class="field">Email address<input name="email" type="email" placeholder="client@example.com"></label>
+              <label class="field">Phone number<input name="phone" type="tel" placeholder="Contact number"></label>
+              <label class="field">Profile photo URL<input name="photo" type="url" placeholder="Optional image URL"></label>
+            </div></div>
+            <div class="form-step" data-step="2"><div class="section-title"><h2>Family details</h2><p class="muted">Information about the client's family background.</p></div><div class="form-grid">
+              <label class="field">Family type<select name="familyType"><option value="">Select</option><option>Nuclear</option><option>Joint</option></select></label>
+              <label class="field">Family values<select name="familyValues"><option value="">Select</option><option>Traditional</option><option>Moderate</option><option>Liberal</option></select></label>
+              <label class="field">Father's occupation<input name="fatherOccupation" placeholder="Father's occupation"></label>
+              <label class="field">Mother's occupation<input name="motherOccupation" placeholder="Mother's occupation"></label>
+              <label class="field">Number of siblings<input name="siblings" type="number" min="0" value="0"></label>
+            </div></div>
+            <div class="form-step" data-step="3"><div class="section-title"><h2>Education & career</h2><p class="muted">Academic and professional information.</p></div><div class="form-grid">
+              <label class="field">Education level<input name="education" placeholder="e.g. B.E. Computer Science"></label>
+              <label class="field">Occupation<input name="occupation" placeholder="e.g. Software Engineer"></label>
+              <label class="field">Annual income (₹)<input name="income" type="number" min="0" placeholder="Annual income"></label>
+              <label class="field">Working location<input name="location" placeholder="e.g. Chennai"></label>
+            </div></div>
+            <div class="form-step" data-step="4"><div class="section-title"><h2>Partner preferences</h2><p class="muted">Record the type of partner the client is looking for.</p></div><div class="form-grid">
+              <label class="field">Minimum preferred age<input name="minAge" type="number" min="18" max="100" value="23"></label>
+              <label class="field">Maximum preferred age<input name="maxAge" type="number" min="18" max="100" value="30"></label>
+              <label class="field">Preferred religion<input name="prefReligion" placeholder="Any / preferred religion"></label>
+              <label class="field">Preferred caste<input name="prefCaste" placeholder="Any / preferred caste"></label>
+              <label class="field">Preferred education<input name="prefEducation" placeholder="Any / preferred education"></label>
+              <label class="field">Preferred occupation<input name="prefOccupation" placeholder="Any / preferred occupation"></label>
+              <label class="field">Preferred location<input name="prefLocation" placeholder="Any / preferred location"></label>
+            </div></div>
+            <div class="form-footer"><button type="button" class="secondary-btn" id="prevStep" disabled>← Previous</button><span id="stepLabel">Step 1 of 4</span><button type="button" class="primary-btn" id="nextStep">Next step →</button><button type="submit" class="primary-btn hidden" id="saveClient">Save client profile</button></div>
+          </form>
+        </section>
+
+        <section class="page" id="page-clients">
+          <div class="page-heading-row"><div><p class="eyebrow">CLIENT MANAGEMENT</p><h1>Client Directory</h1><p class="muted">Search and manage all registered matrimonial profiles.</p></div><button class="primary-btn" data-go="registration">＋ Register client</button></div>
+          <div class="toolbar panel"><input id="clientSearch" class="search-input" placeholder="⌕  Search by name or client ID..."><select id="genderFilter"><option value="">All genders</option><option>Male</option><option>Female</option><option>Other</option></select><select id="statusFilter"><option value="">All statuses</option><option>Active</option><option>Inactive</option><option>Matched</option><option>Married</option></select></div>
+          <article class="panel table-panel"><div class="panel-heading"><div><h2>Registered clients</h2><p class="muted" id="clientResultCount">0 profiles</p></div></div><div class="table-scroll"><table><thead><tr><th>CLIENT</th><th>GENDER</th><th>AGE</th><th>EDUCATION</th><th>LOCATION</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="clientTable"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-matchmaking">
+          <div class="page-heading-row"><div><p class="eyebrow">MATCHMAKING</p><h1>Matchmaking Engine</h1><p class="muted">Generate potential matches using the preferences recorded in client profiles.</p></div></div>
+          <article class="panel match-control"><div class="section-title"><h2>Find compatible profiles</h2><p class="muted">Choose a client to calculate compatibility with other active profiles.</p></div><div class="match-controls"><select id="matchClient"><option value="">Select a client</option></select><button class="primary-btn" id="generateMatches">♡ Generate matches</button></div><p class="hint">Scores are a simple demonstration based on age, religion, caste, education and location preferences. Staff must review suggestions before sending them.</p></article>
+          <div id="matchResults" class="match-grid"></div>
+        </section>
+
+        <section class="page" id="page-recommendations">
+          <div class="page-heading-row"><div><p class="eyebrow">MATCHMAKING</p><h1>Recommendations</h1><p class="muted">Review generated suggestions and track recommendations sent to clients.</p></div></div>
+          <div class="tabs"><button class="tab active" data-rec-tab="review">Awaiting admin review <span id="reviewCount">0</span></button><button class="tab" data-rec-tab="sent">Sent to clients <span id="sentCount">0</span></button></div>
+          <div id="recommendationList" class="stack-list"></div>
+        </section>
+
+        <section class="page" id="page-inquiries">
+          <div class="page-heading-row"><div><p class="eyebrow">CLIENT RESPONSES</p><h1>Inquiry Management</h1><p class="muted">Monitor responses from both clients to recommendations.</p></div></div>
+          <div class="filter-row"><button class="filter-chip active" data-inquiry-filter="All">All</button><button class="filter-chip" data-inquiry-filter="Pending">Pending</button><button class="filter-chip" data-inquiry-filter="Accepted">Accepted</button><button class="filter-chip" data-inquiry-filter="Rejected">Rejected</button></div>
+          <article class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>RECOMMENDATION</th><th>CLIENT A RESPONSE</th><th>CLIENT B RESPONSE</th><th>OVERALL STATUS</th><th>UPDATED</th></tr></thead><tbody id="inquiryTable"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-messages">
+          <div class="page-heading-row"><div><p class="eyebrow">COMMUNICATION</p><h1>Messages</h1><p class="muted">A simple demonstration inbox for bureau-to-client communication.</p></div></div>
+          <div class="message-layout panel"><div class="conversation-list"><h3>Client conversations</h3><div id="conversationList"></div></div><div class="chat-area"><div class="chat-header" id="chatHeader">Select a client conversation</div><div class="chat-messages" id="chatMessages"><p class="empty-state">Choose a conversation to view messages.</p></div><form class="chat-compose" id="messageForm"><input id="messageInput" placeholder="Write a message..." autocomplete="off" disabled><button class="primary-btn" disabled id="sendMessage">Send</button></form></div></div>
+        </section>
+
+        <section class="page" id="page-stories">
+          <div class="page-heading-row"><div><p class="eyebrow">BUREAU HIGHLIGHTS</p><h1>Success Stories</h1><p class="muted">Share approved stories of couples brought together through the bureau.</p></div><button class="primary-btn" id="addStoryBtn">＋ Add story</button></div>
+          <div id="storyGrid" class="story-grid"></div>
+          <form id="storyForm" class="panel story-form hidden"><div class="panel-heading"><h2>Add success story</h2><button type="button" class="icon-btn" id="closeStory">×</button></div><div class="form-grid"><label class="field">Bride's name<input name="bride" required></label><label class="field">Groom's name<input name="groom" required></label><label class="field">Marriage date<input name="date" type="date"></label><label class="field full">Story<textarea name="story" rows="3" required placeholder="Write a short success story..."></textarea></label></div><button class="primary-btn" type="submit">Publish story</button></form>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-heading-row"><div><p class="eyebrow">INSIGHTS</p><h1>Reports & Analytics</h1><p class="muted">A summary of the bureau's current client and matchmaking data.</p></div><button class="primary-btn" id="exportCsv">↓ Export clients CSV</button></div>
+          <div class="stat-grid report-stats"><article class="stat-card"><span>Total clients</span><strong id="reportTotal">0</strong></article><article class="stat-card"><span>Male clients</span><strong id="reportMale">0</strong></article><article class="stat-card"><span>Female clients</span><strong id="reportFemale">0</strong></article><article class="stat-card"><span>Mutual interest</span><strong id="reportMutual">0</strong></article></div>
+          <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><h2>Client status</h2><p class="muted">Current profile status distribution</p></div></div><div id="statusBars" class="bar-list"></div></article><article class="panel"><div class="panel-heading"><div><h2>Match response summary</h2><p class="muted">Recommendation response overview</p></div></div><div id="responseBars" class="bar-list"></div></article></div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading-row"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="muted">Manage this demonstration portal.</p></div></div>
+          <article class="panel settings-panel"><h2>Administrator account</h2><p class="muted">Signed in as Administrator (demo account).</p><div class="settings-row"><div><strong>Appearance</strong><p class="muted">Switch between light and dark display.</p></div><button class="secondary-btn" id="settingsTheme">Toggle theme</button></div><div class="settings-row"><div><strong>Demo data</strong><p class="muted">Restore the original sample clients and recommendations.</p></div><button class="danger-btn" id="resetData">Reset demo data</button></div><div class="settings-row"><div><strong>Sign out</strong><p class="muted">Return to the demo sign-in screen.</p></div><button class="secondary-btn" id="settingsLogout">Sign out</button></div></article>
+        </section>
+      </div>
+      <footer class="footer">© 2026 VivahConnect · Marriage Bureau Management <span>Frontend demonstration</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal panel"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
